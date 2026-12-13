@@ -1,0 +1,40 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Логи
+*.log
+logs/
+
+# Настройки IDE
+.vscode/
+.idea/
+
+# Кэш тестирования и анализа кода
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Сборка Python
+build/
+dist/
+*.egg-info/
+
+# Системные файлы Windows и Linux
+Thumbs.db
+Desktop.ini
+*~
