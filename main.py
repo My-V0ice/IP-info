@@ -1,22 +1,12 @@
-import os
+import config
 import requests
 import json
-from dotenv import load_dotenv
-
-load_dotenv() 
+from shodanDB.shodan import getInfoFormShodan
 
 ip = input("Input IP: ")
 
-ProxyCheckURL = os.getenv("ProxyCheckURL")
-ProxyCheckKey = os.getenv("ProxyCheckKey")
-
-ShodanURL = os.getenv("ShodanURL")
-
-AbuseIpDbURL = os.getenv('AbuseIpDbURL')
-AbuseIpDbKey = os.getenv('AbuseIpDbKey')
-
 paramsProxyCheck = {
-    "key": ProxyCheckKey,
+    "key": config.ProxyCheckKey,
     'days': 7, 
 }
 
@@ -27,7 +17,7 @@ paramsAbuseipdb = {
 
 headersAbuseipdb = {
     'Accept': 'application/json',
-    'Key': AbuseIpDbKey,
+    'Key': config.AbuseIpDbKey,
 }
 
 def getIPInfo(url, ip, paramsUrl = None):
@@ -40,7 +30,7 @@ def checkFail2Ban(url, headers, paramsURL=None):
     decodedResponse = json.loads(response.text)
     return json.dumps(decodedResponse, sort_keys=True, indent=4)
 
-
-print(getIPInfo(ProxyCheckURL, ip, paramsProxyCheck))
-print(getIPInfo(ShodanURL, ip))
-print(checkFail2Ban(AbuseIpDbURL, headersAbuseipdb, paramsAbuseipdb))
+print(getInfoFormShodan(ip))
+# print(getIPInfo(ProxyCheckURL, ip, paramsProxyCheck))
+# print(getIPInfo(config.InternetDBURL, ip))
+# print(checkFail2Ban(AbuseIpDbURL, headersAbuseipdb, paramsAbuseipdb))
