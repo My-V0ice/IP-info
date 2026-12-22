@@ -3,7 +3,7 @@ import requests
 import json
 from shodanDB.shodan import getInfoFormShodan
 
-ip = input("Input IP: ")
+# ip = input("Input IP: ")
 
 paramsProxyCheck = {
     "key": config.ProxyCheckKey,
@@ -11,7 +11,7 @@ paramsProxyCheck = {
 }
 
 paramsAbuseipdb = {
-    'ipAddress': ip,
+    # 'ipAddress': ip,
     'maxAgeInDays': '90'
 }
 
@@ -30,7 +30,31 @@ def checkFail2Ban(url, headers, paramsURL=None):
     decodedResponse = json.loads(response.text)
     return json.dumps(decodedResponse, sort_keys=True, indent=4)
 
-print(getInfoFormShodan(ip))
+# print(getInfoFormShodan(ip))
 # print(getIPInfo(ProxyCheckURL, ip, paramsProxyCheck))
 # print(getIPInfo(config.InternetDBURL, ip))
 # print(checkFail2Ban(AbuseIpDbURL, headersAbuseipdb, paramsAbuseipdb))
+
+
+import requests
+
+headers = {
+    "Accept": "application/json",
+    "User-Agent": "IP-Scripts/1.0"
+}
+
+params = {
+    "ip": "85.149.216.76"
+}
+
+response = requests.get(
+    "https://api.whoip.tw/",
+    headers=headers,
+    params=params,
+    timeout=10
+)
+
+print(response.status_code)
+print(response.text)
+print(response.request.headers)
+print(response.headers)
